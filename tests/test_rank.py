@@ -1,4 +1,4 @@
-"""Ranking is a pure, deterministic function — assert a fixed golden order."""
+"""Ranking is a pure, deterministic function - assert a fixed golden order."""
 from oculus.config import Rank
 from oculus.rank import Signals, score, _recency, _velocity
 

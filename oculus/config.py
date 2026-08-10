@@ -1,6 +1,6 @@
 """Configuration: source list + all tunable knobs, loaded from YAML with env overrides.
 
-Every magic number the pipeline uses lives here, not scattered in code — so the
+Every magic number the pipeline uses lives here, not scattered in code - so the
 ranking model and delivery behaviour are fully tunable without touching logic.
 """
 from __future__ import annotations
@@ -102,7 +102,7 @@ class Recipient:
 
 @dataclass(frozen=True)
 class AI:
-    """AI summaries — a built-in feature, on by default. Uses a local Ollama model
+    """AI summaries - a built-in feature, on by default. Uses a local Ollama model
     with no key; falls back gracefully (marks summaries pending) if none is reachable,
     so a scrape never fails on AI."""
     enabled: bool = True

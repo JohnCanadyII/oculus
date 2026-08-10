@@ -62,7 +62,7 @@ def cmd_digest(args, cfg):
         ranked = build_ranked(cfg, store)
     finally:
         store.close()
-    print(f"{DISPLAY_NAME} — top {args.top}\n")
+    print(f"{DISPLAY_NAME} - top {args.top}\n")
     print(deliver.text_summary(ranked, top=args.top))
 
 

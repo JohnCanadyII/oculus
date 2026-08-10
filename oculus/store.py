@@ -1,7 +1,7 @@
 """SQLite store: schema, dedup-on-insert, and the queries the pipeline needs.
 
 Dedup is enforced by the DB (UNIQUE on canonical_url and content_hash), not by
-application logic — re-ingesting an item is a caught constraint violation, a
+application logic - re-ingesting an item is a caught constraint violation, a
 normal "already have it", not an error. WAL mode lets a reader (dashboard) and
 a writer (scrape) coexist.
 """
@@ -98,7 +98,7 @@ class Store:
                  art.summary, art.body, art.author, art.published_at, now),
             )
         except sqlite3.IntegrityError:
-            return None  # already have it — normal outcome
+            return None  # already have it - normal outcome
         aid = cur.lastrowid
         for cve in art.cves:
             self.conn.execute(
@@ -122,7 +122,7 @@ class Store:
 
     def pending_cve_ids(self, ttl_cutoff: int = 0) -> list[str]:
         """CVEs needing enrichment: never enriched, failed, or last enriched before
-        ttl_cutoff (unix seconds). A fresh record within TTL is skipped — the cache."""
+        ttl_cutoff (unix seconds). A fresh record within TTL is skipped - the cache."""
         rows = self.conn.execute(
             "SELECT DISTINCT ac.cve_id FROM article_cves ac "
             "LEFT JOIN cves c ON c.id = ac.cve_id "

@@ -1,4 +1,4 @@
-"""CVE extraction + keyless enrichment parsing — the two famous traps included."""
+"""CVE extraction + keyless enrichment parsing - the two famous traps included."""
 from conftest import load_fixture
 
 from oculus.cve import (
@@ -44,5 +44,5 @@ def test_kev_ransomware_is_string_not_bool():
 def test_epss_strings_parse_as_float():
     epss = parse_epss(load_fixture("epss", "CVE-2021-44228.json"))
     val, pct = epss["CVE-2021-44228"]
-    assert isinstance(val, float) and val > 0.99   # NOT zero — the string-typing trap
+    assert isinstance(val, float) and val > 0.99   # NOT zero - the string-typing trap
     assert isinstance(pct, float)

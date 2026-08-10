@@ -2,7 +2,7 @@
 # Stops the "LF will be replaced by CRLF" warnings on Windows.
 * text=auto eol=lf
 
-# Binary assets — never touch line endings.
+# Binary assets - never touch line endings.
 *.png binary
 *.db binary
 

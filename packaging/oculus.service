@@ -1,4 +1,4 @@
-# systemd user service — runs Oculus on a timer on a customer endpoint.
+# systemd user service - runs Oculus on a timer on a customer endpoint.
 # Install:
 #   mkdir -p ~/.config/systemd/user
 #   cp packaging/oculus.service ~/.config/systemd/user/

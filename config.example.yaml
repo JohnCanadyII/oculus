@@ -1,6 +1,6 @@
 # Copy to ~/.config/oculus/config.yaml and edit. All keys are optional.
 
-# Rolling display window (days) — story count rises/falls with the news. 0 = keep all.
+# Rolling display window (days) - story count rises/falls with the news. 0 = keep all.
 retention_days: 14
 
 # Don't re-fetch a CVE enriched within this many hours (KEV/EPSS still refresh daily).
@@ -9,7 +9,7 @@ enrich_ttl_hours: 12
 # Terms to boost + flag in ranking.
 watchlist: [cisco, "ios xe", sharepoint, fortinet, "palo alto", vmware]
 
-# AI summaries — built in, on by default. Local Ollama needs no key.
+# AI summaries - built in, on by default. Local Ollama needs no key.
 ai:
   enabled: true
   provider: ollama            # ollama | openai | anthropic
@@ -29,7 +29,7 @@ email:
   recipients: [you@example.com]
   top: 15
 
-# Multi-customer delivery — each gets a digest tailored to their domains/watchlist.
+# Multi-customer delivery - each gets a digest tailored to their domains/watchlist.
 # `oculus email` sends one per recipient. Uses the same SMTP settings above.
 recipients:
   - name: NetworkingTeam

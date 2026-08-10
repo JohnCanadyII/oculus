@@ -1,5 +1,5 @@
 """Offline demo: parse the bundled fixture feeds + a networking/big-tech set,
-seed realistic CVE enrichment, and render the dashboard — no network needed.
+seed realistic CVE enrichment, and render the dashboard - no network needed.
 
 Run:  python demo_seed.py  ->  writes demo_dashboard.html
 This is a DEV/demo tool, not part of the shipped package.
@@ -72,7 +72,7 @@ CVE_FIXTURES = {
 
 def main():
     cfg = config_mod.load()
-    # The captured fixtures are 22–39 days old; widen the window so the demo stays
+    # The captured fixtures are 22-39 days old; widen the window so the demo stays
     # full. Real installs use the default 14-day rolling window (config.retention_days).
     from dataclasses import replace
     cfg = replace(cfg, retention_days=60)
@@ -113,7 +113,7 @@ def main():
     # Mock AI summaries for the demo (no live Ollama in this sandbox). In real use,
     # `oculus scrape` generates these from a local model automatically.
     MOCK = [
-        "A critical SharePoint RCE is being exploited in the wild and now sits on CISA's KEV list — patch internet-facing servers immediately.",
+        "A critical SharePoint RCE is being exploited in the wild and now sits on CISA's KEV list - patch internet-facing servers immediately.",
         "Attackers are actively abusing a max-severity Cisco IOS XE web UI flaw to seize enterprise routers; apply Cisco's fix now.",
         "Cisco's new AI-native fabric targets enterprise data centers, spanning Nexus switching and Silicon One silicon.",
         "A PAN-OS GlobalProtect flaw affects Palo Alto firewalls; medium severity but worth prioritizing on exposed gateways.",

@@ -11,18 +11,18 @@ Oculus points at a set of RSS/Atom feeds, fetches them politely, clusters the sa
 story as it appears across outlets, extracts every CVE, enriches each one with
 authoritative exploit intelligence (CISA KEV, FIRST EPSS, the CVE Program record),
 ranks the whole set by real-world significance, and renders it as an **enhanced
-HTML dashboard with charts** — which it can also **email** to you or your customers
+HTML dashboard with charts** - which it can also **email** to you or your customers
 and run on a schedule on any **endpoint**.
 
 No API keys required for the core. The CVE data comes from keyless public sources.
 
-![Oculus — Command Center](assets/command-center.png)
+![Oculus - Command Center](assets/command-center.png)
 
 ---
 
 ## Dashboard layouts
 
-Oculus renders one dataset four ways — switch between them live in the browser,
+Oculus renders one dataset four ways - switch between them live in the browser,
 or email the Executive Brief on a schedule. Every chart and chip shares one
 five-color system (red / purple / blue / green / grey) for severity and domain.
 
@@ -39,7 +39,7 @@ a dense one-line-per-story wire.
 ![Threat Wire](assets/threat-wire.png)
 
 ### Triage Board
-A kanban board that sorts stories by urgency — Critical, High, Watch, News —
+A kanban board that sorts stories by urgency - Critical, High, Watch, News -
 so you see what to act on first.
 
 ![Triage Board](assets/triage-board.png)
@@ -77,7 +77,7 @@ oculus scrape && oculus dashboard --open
 | `oculus scrape` | Fetch every feed, dedup, extract + enrich CVEs, cluster, rank, summarize. |
 | `oculus dashboard [-o FILE] [--top N] [--open]` | Render the four-layout HTML dashboard. |
 | `oculus digest [--top N]` | Print a ranked text digest. |
-| `oculus email` | Email the digest — one per recipient when multi-customer is configured. |
+| `oculus email` | Email the digest - one per recipient when multi-customer is configured. |
 | `oculus watch [--interval M]` | Endpoint daemon: scrape + email on a timer. |
 | `oculus sources` | List configured feeds. |
 
@@ -99,7 +99,7 @@ watchlist: [cisco, "ios xe", sharepoint, fortinet, palo alto]
 retention_days: 14   # rolling window: only show stories from the last N days (0 = keep all)
 ```
 
-`oculus scrape` is what pulls fresh headlines — loading the dashboard just
+`oculus scrape` is what pulls fresh headlines - loading the dashboard just
 re-renders the current store. With `retention_days` set, the dashboard shows only
 recent news, so the story count naturally rises and falls day to day as feeds
 update. Set it to `0` to keep an ever-growing archive instead.
@@ -128,8 +128,8 @@ recipients:
 ## AI summaries (built in)
 
 Every scrape writes a one-to-two sentence brief for the top stories, shown on the
-dashboard (🤖) and in emails. It uses a local **Ollama** model by default — no API
-key — and falls back gracefully if no model is reachable, so a scrape never fails
+dashboard (🤖) and in emails. It uses a local **Ollama** model by default - no API
+key - and falls back gracefully if no model is reachable, so a scrape never fails
 on AI. Point it at OpenAI or Anthropic instead via `ai.provider` + `OCULUS_AI_KEY`.
 
 ```bash
@@ -147,7 +147,7 @@ pytest            # 26 offline tests: golden-order ranking, clustering,
 
 ## Packaging & endpoints
 
-- `pipx install oculus-intel` — the happy path.
+- `pipx install oculus-intel` - the happy path.
 - Single-file binary: `pip install ".[build]" && pyinstaller packaging/oculus.spec`.
 - Scheduled on an endpoint: `packaging/oculus.service` (systemd),
   `packaging/oculus.cron` (cron), or `packaging/oculus-daily.ps1` +
@@ -163,14 +163,14 @@ export OCULUS_SMTP_PASSWORD='...'
 oculus watch --interval 60          # scrape + email hourly
 ```
 
-Or as a background service — see `BUILD_PLAN.md` for a ready-to-use `systemd`
+Or as a background service - see `BUILD_PLAN.md` for a ready-to-use `systemd`
 unit and a `cron` line, plus a PyInstaller recipe for a single-file binary.
 
 ## Personalize
 
 - **Rename the tool:** change `APP_NAME` / `DISPLAY_NAME` in `oculus/config.py`.
 - **Change feeds:** edit `oculus/sources.yaml` (or drop a copy at
-  `~/.config/oculus/sources.yaml`). Each entry has a `weight` (0–1) and `tags`.
+  `~/.config/oculus/sources.yaml`). Each entry has a `weight` (0-1) and `tags`.
 - **Tune ranking:** every weight lives in `oculus/config.py` (`Weights`). Defaults
   are news-first (recency + velocity + source + keyword = 70%, CVE = 30%).
 
@@ -188,10 +188,10 @@ cluster (union-find) → enrich (KEV/EPSS/CVE Program) → rank → summarize �
 - [x] Unified five-color severity/domain palette
 - [x] Email delivery (SMTP) + rolling retention window
 - [x] TTL cache so repeat scrapes skip freshly-enriched CVEs
-- [x] AI summaries — built in, local Ollama by default, fail-soft
+- [x] AI summaries - built in, local Ollama by default, fail-soft
 - [x] Multi-customer delivery (per-recipient domains & watchlists)
 - [x] Dashboard extras: EPSS chips, vendor rollups, interactive filters
-- [x] Offline test suite (26 tests) — golden-order ranking, CVE traps, dedup, TTL
+- [x] Offline test suite (26 tests) - golden-order ranking, CVE traps, dedup, TTL
 - [x] Packaging: `pipx`, PyInstaller spec, systemd + cron recipes
 
 **Next**

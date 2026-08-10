@@ -1,4 +1,4 @@
-# PyInstaller spec — build a single-file `oculus` binary for endpoints without Python.
+# PyInstaller spec - build a single-file `oculus` binary for endpoints without Python.
 #
 #   pip install pyinstaller
 #   pyinstaller packaging/oculus.spec

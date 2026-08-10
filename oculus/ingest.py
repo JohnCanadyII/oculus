@@ -1,7 +1,7 @@
 """The pipeline seam: fetch -> parse -> store -> enrich -> cluster -> rank.
 
 Both `scrape` and the `watch` daemon call ingest_and_rank(), so when a step is
-added to the pipeline both paths get it — there is only one place to add it.
+added to the pipeline both paths get it - there is only one place to add it.
 Everything is fail-soft: one broken feed never aborts the run, and failed
 enrichment never blocks the news.
 """

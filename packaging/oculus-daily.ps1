@@ -1,4 +1,4 @@
-# Oculus daily runner (Windows) — scrape the latest news, then email the digest.
+# Oculus daily runner (Windows) - scrape the latest news, then email the digest.
 # Scheduled to run every day at 7am via Task Scheduler (see setup below).
 #
 # ── One-time setup ────────────────────────────────────────────────────────────
@@ -6,7 +6,7 @@
 #       py -m pip install -e .
 # 2. Store your SMTP password as a USER env var (so it isn't in this file):
 #       setx OCULUS_SMTP_PASSWORD "your-gmail-app-password"
-#    (Gmail: create an App Password at https://myaccount.google.com/apppasswords —
+#    (Gmail: create an App Password at https://myaccount.google.com/apppasswords -
 #     requires 2-Step Verification. Use that 16-char password, not your login one.)
 # 3. Create C:\Users\<you>\.config\oculus\config.yaml with your email block
 #    (see config.example.yaml).

@@ -1,10 +1,10 @@
 """Keyless CVE intelligence: extraction + enrichment from CVE Program / KEV / EPSS.
 
 No API key required. Four sources each answer a different question:
-  CVSS  — how severe is it, in theory (from cvelistV5 record, v4>v3.1>v3.0>v2)
-  CWE   — what kind of weakness it is
-  KEV   — is it being exploited right now (CISA Known Exploited Vulnerabilities)
-  EPSS  — how likely is exploitation in the next 30 days (FIRST)
+  CVSS  - how severe is it, in theory (from cvelistV5 record, v4>v3.1>v3.0>v2)
+  CWE   - what kind of weakness it is
+  KEV   - is it being exploited right now (CISA Known Exploited Vulnerabilities)
+  EPSS  - how likely is exploitation in the next 30 days (FIRST)
 """
 from __future__ import annotations
 
@@ -101,7 +101,7 @@ def _resolve_description(record: dict) -> str:
 
 def parse_kev(data: dict) -> dict[str, bool]:
     """CVE -> ransomware flag. `knownRansomwareCampaignUse` is the string
-    'Known'/'Unknown', NOT a boolean — map it explicitly."""
+    'Known'/'Unknown', NOT a boolean - map it explicitly."""
     out: dict[str, bool] = {}
     for v in data.get("vulnerabilities", []) or []:
         out[v["cveID"].upper()] = v.get("knownRansomwareCampaignUse", "Unknown") == "Known"
@@ -109,7 +109,7 @@ def parse_kev(data: dict) -> dict[str, bool]:
 
 
 def parse_epss(payload: dict) -> dict[str, tuple[float, float]]:
-    """CVE -> (epss, percentile). The API returns these as JSON STRINGS — parse as
+    """CVE -> (epss, percentile). The API returns these as JSON STRINGS - parse as
     float or they silently read as zero and disable a ranking signal."""
     out: dict[str, tuple[float, float]] = {}
     for row in payload.get("data", []) or []:

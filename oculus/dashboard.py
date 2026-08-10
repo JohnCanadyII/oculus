@@ -1,10 +1,10 @@
 """Render ranked clusters as an enhanced HTML dashboard with FOUR selectable layouts.
 
 Views (switch live in the browser, no reload):
-  • Command Center  — KPI tiles, charts, ranked table (classic dashboard)
-  • Threat Wire     — terminal/SOC-feed homage to the original TUI
-  • Triage Board    — kanban columns by urgency (CRITICAL/HIGH/WATCH/NEWS)
-  • Executive Brief — KEV banner, hero cards, mini charts (skim / email friendly)
+  • Command Center  - KPI tiles, charts, ranked table (classic dashboard)
+  • Threat Wire     - terminal/SOC-feed homage to the original TUI
+  • Triage Board    - kanban columns by urgency (CRITICAL/HIGH/WATCH/NEWS)
+  • Executive Brief - KEV banner, hero cards, mini charts (skim / email friendly)
 
 All four render from the same ranked data. Charts are inline-styled <div> bars
 (email-safe: no SVG) using the validated data-viz status palette for severity.
@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from .config import DISPLAY_NAME
 from .ingest import RankedCluster
 
-# ── The palette: FIVE colors only — grey, purple, green, blue, red ─────────────
+# ── The palette: FIVE colors only - grey, purple, green, blue, red ─────────────
 # Used consistently across every chart and every chip. No orange, yellow, or pink.
 RED = "#d84141"
 BLUE = "#2f7fd6"
@@ -34,7 +34,7 @@ SEV_COLOR = {
 }
 SEV_ORDER = ["CRITICAL", "HIGH", "MEDIUM", "LOW", "NONE"]
 
-# Domains — same five colors, one per category, used by BOTH the coverage chart
+# Domains - same five colors, one per category, used by BOTH the coverage chart
 # and the story chips so a category is the same color everywhere.
 DOMAIN_ORDER = ["security", "networking", "bigtech", "advisory", "tech"]
 DOMAIN_COLOR = {
@@ -44,7 +44,7 @@ DOMAIN_COLOR = {
     "advisory": RED,         # red
     "tech": GREY,            # grey
 }
-OUTLETS_COLOR = GREY         # neutral grey — velocity metadata, not a category
+OUTLETS_COLOR = GREY         # neutral grey - velocity metadata, not a category
 NEWS_COLOR = GREY            # plain news (no CVE/domain) fallback
 
 
@@ -227,7 +227,7 @@ def _view_command(clusters, now, top):
     <h2>Top stories</h2>
     <div class="filters">{filters}</div>
     <table id="story-table">{rows}</table>
-    <h2>Networking &amp; enterprise tech — top vendors</h2><table>{net_rows}</table>"""
+    <h2>Networking &amp; enterprise tech - top vendors</h2><table>{net_rows}</table>"""
 
 
 # ── VIEW 2: Threat Wire (terminal) ─────────────────────────────────────────────
@@ -241,7 +241,7 @@ def _wire_row(idx, c, now):
     sev = c.worst_severity if c.cves else "NONE"
     edge = SEV_COLOR["CRITICAL"] if c.any_kev else SEV_COLOR[sev]
     tag = "KEV" if c.any_kev else (f"{c.max_cvss:.1f}" if c.max_cvss is not None else
-                                   (_domain_tag(c)[:3].upper() or "—"))
+                                   (_domain_tag(c)[:3].upper() or "-"))
     return f"""<a class="wire-row" href="{_esc(_url(c))}" style="--edge:{edge}">
       <span class="w-idx">{idx:>2}</span>
       <span class="w-title">{_esc(_title(c))}</span>
@@ -290,7 +290,7 @@ def _view_triage(clusters, now, top):
     head_color = {"CRITICAL": RED, "HIGH": PURPLE, "WATCH": BLUE, "NEWS": GREY}
     out = []
     for name, items in cols.items():
-        cards = "".join(_card(c, now) for c in items) or '<div class="muted card-empty">—</div>'
+        cards = "".join(_card(c, now) for c in items) or '<div class="muted card-empty">-</div>'
         out.append(f"""<div class="col">
           <div class="col-head" style="border-color:{head_color[name]};color:{head_color[name]}">
             {name} <span class="col-count">{len(items)}</span></div>
@@ -312,7 +312,7 @@ def _view_exec(clusters, now, top):
     banner = ""
     if k["kev"]:
         kev_titles = ", ".join(_title(c) for c in clusters if c.any_kev)[:120]
-        banner = f'<div class="alert">⚠ {k["kev"]} exploited (KEV) stories need attention — {_esc(kev_titles)}…</div>'
+        banner = f'<div class="alert">⚠ {k["kev"]} exploited (KEV) stories need attention - {_esc(kev_titles)}…</div>'
     heroes = "".join(_hero(c, now) for c in clusters[:5])
     rest = "".join(f'<li><a href="{_esc(_url(c))}">{_esc(_title(c))}</a>'
                    f'<span class="li-meta">{_ago(c.last_seen, now)} {_story_chips(c)}</span></li>'
@@ -353,7 +353,7 @@ def render(clusters: list[RankedCluster], *, top: int = 25, default_view: str = 
         for vid, label in VIEWS
     )
     return _PAGE.format(
-        title=f"{_esc(DISPLAY_NAME)} — Threat & Enterprise-Tech Intelligence",
+        title=f"{_esc(DISPLAY_NAME)} - Threat & Enterprise-Tech Intelligence",
         display=_esc(DISPLAY_NAME), generated=generated,
         stories=len(clusters), kev=sum(1 for c in clusters if c.any_kev),
         nav=nav, views=view_sections, css=_CSS,
@@ -361,7 +361,7 @@ def render(clusters: list[RankedCluster], *, top: int = 25, default_view: str = 
 
 
 def render_email(clusters, *, top: int = 15) -> str:
-    """A single static view (Executive Brief) for email bodies — no view switcher/JS."""
+    """A single static view (Executive Brief) for email bodies - no view switcher/JS."""
     now = int(time.time())
     body = _view_exec(clusters, now, top)
     return _PAGE.format(

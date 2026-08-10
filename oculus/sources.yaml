@@ -1,5 +1,5 @@
-# Oculus — default feed set.
-# Personalize freely: add/remove entries, change weights (0.0–1.0), toggle `enabled`.
+# Oculus - default feed set.
+# Personalize freely: add/remove entries, change weights (0.0-1.0), toggle `enabled`.
 # `tags` drive filtering (e.g. `oculus digest --tag networking`).
 
 # ── Security news ─────────────────────────────────────────────
