@@ -128,7 +128,7 @@ recipients:
 ## AI summaries (built in)
 
 Every scrape writes a one-to-two sentence brief for the top stories, shown on the
-dashboard (🤖) and in emails. It uses a local **Ollama** model by default - no API
+dashboard and in emails. It uses a local **Ollama** model by default - no API
 key - and falls back gracefully if no model is reachable, so a scrape never fails
 on AI. Point it at OpenAI or Anthropic instead via `ai.provider` + `OCULUS_AI_KEY`.
 
