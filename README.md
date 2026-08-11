@@ -1,4 +1,4 @@
-# ▲ Oculus
+# Oculus
 
 **Keyless security + networking/enterprise-tech news & CVE intelligence engine.**
 
