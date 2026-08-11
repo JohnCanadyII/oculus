@@ -133,8 +133,14 @@ class Config:
     enrich_ttl_hours: int = 12
 
 
+def _read_yaml(path: Path):
+    # utf-8-sig tolerates a UTF-8 BOM (Windows PowerShell's Set-Content -Encoding
+    # UTF8 adds one) and reads UTF-8 regardless of the OS default encoding.
+    return yaml.safe_load(path.read_text(encoding="utf-8-sig"))
+
+
 def _load_sources(path: Path) -> tuple[Source, ...]:
-    raw = yaml.safe_load(path.read_text()) or []
+    raw = _read_yaml(path) or []
     out = []
     for r in raw:
         out.append(
@@ -159,7 +165,7 @@ def load() -> Config:
 
     user_cfg = config_home() / "config.yaml"
     if user_cfg.exists():
-        cfg = _apply_overrides(cfg, yaml.safe_load(user_cfg.read_text()) or {})
+        cfg = _apply_overrides(cfg, _read_yaml(user_cfg) or {})
 
     cfg = _apply_env(cfg)
     return cfg
