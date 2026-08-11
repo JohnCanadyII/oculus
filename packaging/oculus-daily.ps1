@@ -1,38 +1,31 @@
 # Oculus daily runner (Windows) - scrape the latest news, then email the digest.
-# Scheduled to run every day at 7am via Task Scheduler (see setup below).
+# Runs every day at 7am via Task Scheduler.
 #
-# One-time setup:
-# 1. Install Python 3.10+ (check "Add python.exe to PATH"), then in the repo:
-#       py -m pip install -e .
-# 2. Store your SMTP password as a USER env var (so it isn't in this file):
-#       setx OCULUS_SMTP_PASSWORD "your-gmail-app-password"
-# 3. Create C:\Users\<you>\.config\oculus\config.yaml (see config.example.yaml).
-#    On Windows PowerShell, write it with -Encoding ascii to avoid a BOM.
+# Setup: see README / config.example.yaml. In short:
+#   py -m pip install -e .
+#   setx OCULUS_SMTP_PASSWORD "your-gmail-app-password"
+#   config at C:\Users\<you>\.config\oculus\config.yaml (write with -Encoding ascii)
 #
-# Schedule it at 7am daily (run once, in PowerShell):
-#   $action  = New-ScheduledTaskAction -Execute "powershell.exe" `
-#     -Argument '-NoProfile -ExecutionPolicy Bypass -File "D:\oculus\extracted\oculus\packaging\oculus-daily.ps1"'
-#   $trigger = New-ScheduledTaskTrigger -Daily -At 7am
-#   $set     = New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable
-#   Register-ScheduledTask -TaskName "Oculus Daily Digest" -Action $action -Trigger $trigger -Settings $set
-#
-# Test it now:  Start-ScheduledTask -TaskName "Oculus Daily Digest"
-
-# NOTE: deliberately NO "$ErrorActionPreference = Stop" and NO try/catch here.
-# A misbehaving feed must never stop the email step from running - the scrape is
-# fail-soft on its own, so we just run both steps and log everything.
+# Why call python.exe directly (not "py"): under Task Scheduler the "py" launcher
+# can be terminated mid-run (exit code 0xC000013A). Resolving the real python.exe
+# and invoking it directly avoids that. No try/catch and no Stop-on-error, so a
+# flaky feed can never block the email step.
 
 $repo = "D:\oculus\extracted\oculus"      # <-- change if you move the project
 Set-Location $repo
 $log = Join-Path $repo "oculus-daily.log"
 
-"" | Out-File -Append -Encoding utf8 $log
+# Resolve the real python.exe once (py -c is instant, so it's safe here).
+$python = (& py -c "import sys; print(sys.executable)") 2>$null
+if (-not $python) { $python = "python" }   # fallback if py isn't available
+
 "$(Get-Date -Format o)  === daily run start ===" | Out-File -Append -Encoding utf8 $log
+"$(Get-Date -Format o)  python: $python" | Out-File -Append -Encoding utf8 $log
 
 "$(Get-Date -Format o)  scrape:" | Out-File -Append -Encoding utf8 $log
-py -u -m oculus scrape 2>&1 | Out-File -Append -Encoding utf8 $log
+& $python -u -m oculus scrape 2>&1 | Out-File -Append -Encoding utf8 $log
 
 "$(Get-Date -Format o)  email:" | Out-File -Append -Encoding utf8 $log
-py -u -m oculus email 2>&1 | Out-File -Append -Encoding utf8 $log
+& $python -u -m oculus email 2>&1 | Out-File -Append -Encoding utf8 $log
 
 "$(Get-Date -Format o)  === daily run done ===" | Out-File -Append -Encoding utf8 $log

@@ -7,6 +7,7 @@ Requests to the same host are spaced out. One broken feed never aborts a run.
 from __future__ import annotations
 
 import asyncio
+import sys
 import time
 from dataclasses import dataclass
 from urllib.parse import urlparse
@@ -14,6 +15,12 @@ from urllib.parse import urlparse
 import httpx
 
 from .config import Fetch, Source
+
+# On Windows the default Proactor event loop can hang on network I/O when the
+# process is launched non-interactively (e.g. by Task Scheduler). The Selector
+# loop is reliable there and supports everything httpx needs.
+if sys.platform == "win32":
+    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
 
 @dataclass

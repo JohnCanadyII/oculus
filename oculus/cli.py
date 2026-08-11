@@ -153,7 +153,20 @@ def build_parser():
     return p
 
 
+def _ignore_windows_ctrl_c():
+    """Windows Task Scheduler can deliver a spurious CTRL+C to a process running
+    without a real console, killing it mid-run (exit code 0xC000013A). Tell Windows
+    to ignore console CTRL+C for this process so scheduled runs complete."""
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            ctypes.windll.kernel32.SetConsoleCtrlHandler(None, True)
+        except Exception:
+            pass
+
+
 def main(argv=None):
+    _ignore_windows_ctrl_c()
     args = build_parser().parse_args(argv)
     cfg = load()
     return args.func(args, cfg) or 0
