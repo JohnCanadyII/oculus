@@ -92,7 +92,8 @@ def _ingest(cfg: Config, store: Store) -> ScrapeReport:
     for res in results:
         info = {"status": res.status, "parsed": 0, "new": 0, "error": res.error}
         if res.ok and not res.not_modified and res.body:
-            articles = parse_mod.parse(res.source.name, res.body)
+            # Feeds are newest-first; cap per feed so one archive feed can't flood.
+            articles = parse_mod.parse(res.source.name, res.body)[:cfg.max_items_per_feed]
             info["parsed"] = len(articles)
             for art in articles:
                 if store.insert_article(art, now) is not None:
@@ -150,7 +151,14 @@ def summarize_and_store(cfg: Config, store: Store, ranked: list["RankedCluster"]
 
 
 def build_ranked(cfg: Config, store: Store) -> list[RankedCluster]:
-    """Read everything currently stored, cluster + rank it. Pure over the store."""
+    """Read stored articles, cluster + rank them. Only recent articles are clustered:
+    an article older than the display window (plus the cluster window) can't appear in
+    a shown cluster anyway, so skipping them keeps the O(n^2) clustering fast as the
+    store grows."""
+    now_ts = int(time.time())
+    horizon = 0
+    if cfg.retention_days and cfg.retention_days > 0:
+        horizon = now_ts - (cfg.retention_days * 86400 + cfg.cluster.window_hours * 3600)
     rows = store.all_articles()
     cve_by_article = store.article_cves_map()
     items = [
@@ -159,6 +167,7 @@ def build_ranked(cfg: Config, store: Store) -> list[RankedCluster]:
             cves=cve_by_article.get(r["id"], ()), published_at=r["published_at"],
         )
         for r in rows
+        if r["published_at"] >= horizon
     ]
     window = cfg.cluster.window_hours * 3600
     clusters = cluster_mod.compute(items, cfg.cluster.jaccard_threshold, window)

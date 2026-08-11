@@ -77,7 +77,7 @@
 
 - name: networkworld
   title: Network World
-  url: https://www.networkworld.com/index.rss
+  url: https://www.networkworld.com/feed/
   weight: 0.7
   tags: [networking, tech]
   enabled: true

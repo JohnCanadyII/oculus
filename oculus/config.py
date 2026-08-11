@@ -131,6 +131,9 @@ class Config:
     # TTL cache: don't re-fetch a CVE enriched within this many hours (KEV/EPSS
     # change daily, so we still refresh, just not every scrape).
     enrich_ttl_hours: int = 12
+    # Cap how many items a single feed can contribute per scrape, so one feed that
+    # serves its whole archive (e.g. Packet Pushers) can't flood the store.
+    max_items_per_feed: int = 75
 
 
 def _read_yaml(path: Path):
