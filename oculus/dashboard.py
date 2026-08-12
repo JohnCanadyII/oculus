@@ -316,7 +316,7 @@ def _view_exec(clusters, now, top):
     heroes = "".join(_hero(c, now) for c in clusters[:5])
     rest = "".join(f'<li><a href="{_esc(_url(c))}">{_esc(_title(c))}</a>'
                    f'<span class="li-meta">{_ago(c.last_seen, now)} {_story_chips(c)}</span></li>'
-                   for c in clusters[5:15])
+                   for c in clusters[5:max(top, 5)])
     return f"""{banner}
     <div class="hero-grid">{heroes}</div>
     <div class="panels">

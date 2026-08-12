@@ -50,7 +50,7 @@ def cmd_dashboard(args, cfg):
         store.close()
     out = Path(args.output or (config_mod.config_home() / "dashboard.html"))
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(render(ranked, top=args.top))
+    out.write_text(render(ranked, top=args.top), encoding="utf-8")
     print(f"wrote {out}")
     if args.open:
         webbrowser.open(out.as_uri())
