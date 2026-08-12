@@ -79,7 +79,7 @@ def cmd_email(args, cfg):
         sent = errs = 0
         for r in cfg.recipients:
             items = deliver.filter_for_recipient(ranked, r)
-            html = render_email(items, top=r.top)
+            html = render_email(items, top=r.top, theme=cfg.email.theme)
             subject = f"{r.name}: {len(items)} stories · {sum(1 for c in items if c.any_kev)} KEV"
             rcfg = replace(cfg.email, recipients=r.emails, enabled=True)
             try:
@@ -91,7 +91,7 @@ def cmd_email(args, cfg):
                 errs += 1
         return 1 if errs and not sent else 0
 
-    html = render_email(ranked, top=cfg.email.top)
+    html = render_email(ranked, top=cfg.email.top, theme=cfg.email.theme)
     subject = f"{len(ranked)} stories · {sum(1 for c in ranked if c.any_kev)} KEV"
     try:
         deliver.send_digest(cfg.email, html, subject, deliver.text_summary(ranked, cfg.email.top))
@@ -114,7 +114,7 @@ def cmd_watch(args, cfg):
             store.close()
         print(f"[{time.strftime('%H:%M:%S')}] {rep.new_articles} new · {rep.clusters} clusters")
         if cfg.email.enabled and rep.new_articles > 0:
-            html = render_email(ranked, top=cfg.email.top)
+            html = render_email(ranked, top=cfg.email.top, theme=cfg.email.theme)
             try:
                 deliver.send_digest(cfg.email, html,
                                     f"{rep.new_articles} new stories",

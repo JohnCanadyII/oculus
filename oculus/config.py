@@ -88,6 +88,7 @@ class Email:
     recipients: tuple[str, ...] = ()
     subject_prefix: str = f"[{DISPLAY_NAME}]"
     top: int = 15
+    theme: str = "light"         # email render theme: "light" (white) or "dark"
 
 
 @dataclass(frozen=True)
@@ -189,6 +190,7 @@ def _apply_overrides(cfg: Config, data: dict) -> Config:
             sender=e.get("sender", email.sender),
             recipients=tuple(e.get("recipients", email.recipients)),
             top=int(e.get("top", email.top)),
+            theme=e.get("theme", email.theme),
         )
     rank = cfg.rank
     if "watchlist" in data:

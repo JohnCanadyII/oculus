@@ -360,16 +360,72 @@ def render(clusters: list[RankedCluster], *, top: int = 25, default_view: str = 
     )
 
 
-def render_email(clusters, *, top: int = 15) -> str:
-    """A single static view (Executive Brief) for email bodies - no view switcher/JS."""
+def render_email(clusters, *, top: int = 15, theme: str = "light") -> str:
+    """A static Executive Brief for email bodies. Email clients (Gmail, Outlook)
+    strip JavaScript and CSS custom properties, so this uses its own concrete-color,
+    email-safe stylesheet (no var(), no toggle) rendered in the chosen theme."""
     now = int(time.time())
     body = _view_exec(clusters, now, top)
-    return _PAGE.format(
+    return _PAGE_EMAIL.format(
         title=f"{_esc(DISPLAY_NAME)} digest", display=_esc(DISPLAY_NAME),
         generated=datetime.fromtimestamp(now, timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         stories=len(clusters), kev=sum(1 for c in clusters if c.any_kev),
-        nav="", views=f'<section class="view">{body}</section>', css=_CSS,
+        body=body, css=(_EMAIL_CSS_DARK if theme == "dark" else _EMAIL_CSS_LIGHT),
     )
+
+
+def _email_css(bg, page, ink, ink2, muted, border, track):
+    return f"""
+  body {{ margin:0; background:{page}; color:{ink};
+    font-family:-apple-system,"Segoe UI",Arial,sans-serif; line-height:1.45; }}
+  .wrap {{ max-width:680px; margin:0 auto; padding:20px; }}
+  header {{ border-bottom:1px solid {border}; padding-bottom:14px; margin-bottom:18px; }}
+  h1 {{ font-size:20px; margin:0; color:{ink}; }} h1 .mark {{ color:#2a78d6; }}
+  .sub {{ color:{muted}; font-size:13px; }}
+  h2 {{ font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:{ink2}; margin:22px 0 10px; }}
+  .panel {{ background:{bg}; border:1px solid {border}; border-radius:10px; padding:14px 16px; margin-bottom:12px; }}
+  .panel h2 {{ margin-top:0; }}
+  .row {{ margin:7px 0; }}
+  .row-label {{ font-size:13px; color:{ink2}; display:inline-block; width:100px; }}
+  .track {{ background:{track}; border-radius:4px; height:12px; display:inline-block; width:52%;
+    vertical-align:middle; overflow:hidden; }}
+  .fill {{ height:12px; border-radius:4px; }}
+  .row-val {{ font-size:13px; color:{ink2}; }}
+  .chip {{ display:inline-block; font-size:11px; font-weight:700; padding:1px 7px; border-radius:5px;
+    margin-right:4px; color:#fff; }}
+  .chip-outline {{ display:inline-block; font-size:11px; font-weight:700; padding:0 6px; border-radius:5px;
+    margin-right:4px; border:1px solid {border}; color:{ink2}; }}
+  .ai {{ color:{ink2}; font-size:13px; margin-top:6px; border-left:2px solid #2a78d6; padding-left:9px; }}
+  .alert {{ background:{bg}; border:1px solid #d84141; color:#b03030; border-radius:9px;
+    padding:12px 16px; font-weight:600; font-size:14px; margin-bottom:16px; }}
+  .hero {{ display:block; background:{bg}; border:1px solid {border}; border-radius:10px; padding:14px;
+    margin-bottom:12px; text-decoration:none; color:{ink}; }}
+  .hero-chips {{ margin-bottom:8px; }}
+  .hero-title {{ font-size:16px; font-weight:700; color:{ink}; }}
+  .hero-meta {{ color:{muted}; font-size:12px; margin-top:8px; }}
+  .brief-list {{ list-style:none; padding:0; margin:0; }}
+  .brief-list li {{ padding:9px 0; border-bottom:1px solid {border}; }}
+  .brief-list a {{ color:{ink}; text-decoration:none; font-weight:600; font-size:14px; }}
+  .li-meta {{ color:{muted}; font-size:12px; }}
+  footer {{ color:{muted}; font-size:12px; margin-top:24px; border-top:1px solid {border}; padding-top:14px; }}
+"""
+
+
+_EMAIL_CSS_LIGHT = _email_css("#ffffff", "#f4f4f2", "#111111", "#52514e", "#8a8880", "#e4e3dd", "#ececea")
+_EMAIL_CSS_DARK = _email_css("#1a1a19", "#0f0f0e", "#ffffff", "#c3c2b7", "#8a8880", "#333330", "#2c2c2a")
+
+_PAGE_EMAIL = """<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title><style>{css}</style></head>
+<body><div class="wrap">
+  <header>
+    <h1><span class="mark">&#9650;</span> {display} <span class="sub">Threat &amp; Enterprise-Tech Intelligence</span></h1>
+    <div class="sub">{stories} stories &middot; {kev} KEV &middot; generated {generated}</div>
+  </header>
+  {body}
+  <footer>{display} &middot; keyless security + networking/enterprise-tech intelligence.
+    Severity follows the CISA/FIRST status scale. CVE data from CVE Program, CISA KEV, and FIRST EPSS.</footer>
+</div></body></html>"""
 
 
 _CSS = """
